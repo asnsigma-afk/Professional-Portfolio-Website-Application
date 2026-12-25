@@ -26,7 +26,7 @@ export default function Experience() {
             "liva",
             "silicon",
             "nitriam",
-            "georgia tech",
+            "ps 121",
             "blue origin",
             "astronomy",
           ].some((keyword) => companyName.includes(keyword));
