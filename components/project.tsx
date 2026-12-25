@@ -84,6 +84,7 @@ export default function Project({
           <Image
             src={imageUrl}
             alt="Project I worked on"
+            sizes="(max-width: 640px) 90vw, 28rem"
             quality={95}
             className="w-full max-w-[28rem] border border-[color:var(--line)] glow-ring transition group-hover:scale-[1.03] group-hover:translate-y-2"
           />
