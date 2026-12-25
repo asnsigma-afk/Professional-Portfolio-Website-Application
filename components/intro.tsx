@@ -114,6 +114,7 @@ export default function Intro() {
               alt="Arham Saqeef Portrait"
               width={520}
               height={640}
+              sizes="(max-width: 1024px) 90vw, 26rem"
               quality={95}
               priority={true}
               className="w-full h-auto object-contain"
@@ -144,6 +145,7 @@ export default function Intro() {
               alt="Twistient"
               width={320}
               height={320}
+              sizes="320px"
               quality={95}
               className="w-80 h-80 object-contain"
             />
