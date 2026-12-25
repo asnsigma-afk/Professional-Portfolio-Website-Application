@@ -275,7 +275,7 @@ export const activitiesData = [
     organization: "PS 121 | Office of Commercialization",
     date: "2025",
     description:
-      "Supported Create X Demo Day 2025, a premier showcase event celebrating PS 121's most innovative startups and entrepreneurial ventures. Contributed to event logistics and operations on behalf of GT's Office of Commercialization, helping facilitate keynote presentations, startup pitches, investor networking sessions, and demo competitions. The event highlighted cutting-edge student-led ventures spanning AI, hardware, biotech, and software, fostering connections between innovators and the venture ecosystem.",
+      "Supported Create X Demo Day 2025, a premier showcase event celebrating PS 121's most innovative startups and entrepreneurial ventures. Contributed to event logistics and operations on behalf of PS 121's Office of Commercialization, helping facilitate keynote presentations, startup pitches, investor networking sessions, and demo competitions. The event highlighted cutting-edge student-led ventures spanning AI, hardware, biotech, and software, fostering connections between innovators and the venture ecosystem.",
     tags: ["Entrepreneurship", "Event Management", "Startups", "Innovation"],
     imageUrl: demodayImg,
   },
