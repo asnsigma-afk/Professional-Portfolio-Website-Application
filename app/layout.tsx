@@ -10,8 +10,16 @@ import ParticlesBackground from "@/components/particles-background";
 // Using system fonts to avoid remote Google Fonts fetch during build
 
 export const metadata = {
+  metadataBase: new URL("https://arhamsaqeef.vercel.app"),
   title: "Arham Saqeef | Personal Portfolio",
   description: "Arham Saqeef is a Computer Engineering student with 4 years of experience.",
+  openGraph: {
+    title: "Arham Saqeef | Personal Portfolio",
+    description: "Arham Saqeef is a Computer Engineering student with 4 years of experience.",
+    url: "https://arhamsaqeef.vercel.app",
+    siteName: "Arham Saqeef",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
