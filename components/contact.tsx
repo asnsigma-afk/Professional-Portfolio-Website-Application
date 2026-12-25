@@ -37,9 +37,9 @@ export default function Contact() {
         Please contact me directly at {""}
         <a
           className="underline decoration-[color:var(--accent)]/60 underline-offset-4"
-          href="mailto:ridwanhaque.0942@gmail.com"
+          href="mailto:nilufahmed@gmail.com"
         >
-          ridwanhaque.0942@gmail.com
+          nilufahmed@gmail.com
         </a>{" "}
         or through this form.
       </p>

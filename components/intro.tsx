@@ -6,7 +6,7 @@ import Image from 'next/image'
 import React from 'react'
 import { motion } from 'framer-motion'
 //import { FaLinkedin, FaGithub } from "react-icons/fa";
-import { BsArrowRight, BsLinkedin } from "react-icons/bs";
+import { BsArrowRight } from "react-icons/bs";
 import { HiDownload } from "react-icons/hi";
 import { FaGithubSquare } from "react-icons/fa";
 
@@ -32,18 +32,18 @@ export default function Intro() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: "tween", duration: 0.5 }}
         >
-          <p className="hero-eyebrow">Silicon systems + embedded intelligence</p>
+          <p className="hero-eyebrow">Artificial Intellegentice + Python</p>
           <motion.h1
             className="hero-title font-display mt-4 text-2xl sm:text-3xl lg:text-4xl leading-tight font-bold"
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: "tween", duration: 0.6, delay: 0.1 }}
           >
-            I am Ridwan.
+            I am Arham Saqeef.
           </motion.h1>
           <p className="mt-4 text-base sm:text-lg text-[color:var(--muted)]">
             Computer Engineering major with a Materials Science Engineering
-            minor at Georgia Tech, building systems at the intersection of chip
+            minor at PS 121, building systems at the intersection of chip
             design, embedded hardware, and real-world impact.
           </p>
           <p className="mt-3 text-base sm:text-lg text-[color:var(--muted)]">
@@ -91,17 +91,10 @@ export default function Intro() {
               <HiDownload className="opacity-60 group-hover:translate-y-1 transition" />
             </a>
 
-            <a
-              className="icon-btn flex h-12 w-12 items-center justify-center text-xl focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer"
-              href="https://www.linkedin.com/in/ridwanhaque0942/"
-              target="_blank"
-            >
-              <BsLinkedin />
-            </a>
 
             <a
               className="icon-btn flex h-12 w-12 items-center justify-center text-xl focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer"
-              href="https://github.com/ridwanhaque"
+              href="https://github.com/asnsigma-afk"
               target="_blank"
             >
               <FaGithubSquare />
@@ -118,7 +111,7 @@ export default function Intro() {
           <div className="relative z-10 border border-[color:var(--line)] bg-[color:var(--surface)] p-4">
             <Image
               src="/newmephoto.png"
-              alt="Ridwan Portrait"
+              alt="Arham Saqeef Portrait"
               width={520}
               height={640}
               quality={95}

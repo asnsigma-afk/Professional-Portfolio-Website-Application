@@ -10,8 +10,8 @@ import ParticlesBackground from "@/components/particles-background";
 // Using system fonts to avoid remote Google Fonts fetch during build
 
 export const metadata = {
-  title: "Ridwan | Personal Portfolio",
-  description: "Ridwan is a Computer Engineering student with 4 years of experience.",
+  title: "Arham Saqeef | Personal Portfolio",
+  description: "Arham Saqeef is a Computer Engineering student with 4 years of experience.",
 };
 
 export default function RootLayout({
