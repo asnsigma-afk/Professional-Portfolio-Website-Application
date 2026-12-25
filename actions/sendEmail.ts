@@ -7,7 +7,9 @@ import { Resend } from "resend";
 import { validateString, getErrorMessage } from "@/lib/utils";
 import ContactFormEmail from "@/email/contact-form-email";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = process.env.RESEND_API_KEY
+  ? new Resend(process.env.RESEND_API_KEY)
+  : null;
 
 export const sendEmail = async (formData: FormData) => {
   const senderEmail = formData.get("senderEmail");
@@ -22,6 +24,12 @@ export const sendEmail = async (formData: FormData) => {
   if (!validateString(message, 5000)) {
     return {
       error: "Invalid message",
+    };
+  }
+
+  if (!resend) {
+    return {
+      error: "Email service is not configured. Please add a RESEND_API_KEY.",
     };
   }
 
