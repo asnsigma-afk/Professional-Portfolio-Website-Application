@@ -95,6 +95,7 @@ export default function Intro() {
               className="icon-btn flex h-12 w-12 items-center justify-center text-xl focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer"
               href="https://github.com/asnsigma-afk"
               target="_blank"
+              rel="noopener noreferrer"
             >
               <FaGithubSquare />
             </a>
