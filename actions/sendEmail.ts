@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Resend } from "resend";
-import { validateString, getErrorMessage } from "@/lib/utils";
+import { validateEmail, validateString, getErrorMessage } from "@/lib/utils";
 import ContactFormEmail from "@/email/contact-form-email";
 
 export const sendEmail = async (formData: FormData) => {
@@ -10,7 +10,7 @@ export const sendEmail = async (formData: FormData) => {
   const message = formData.get("message");
 
   // simple server-side validation
-  if (!validateString(senderEmail, 500)) {
+  if (!validateEmail(senderEmail, 500)) {
     return {
       error: "Invalid sender email",
     };
@@ -37,9 +37,8 @@ export const sendEmail = async (formData: FormData) => {
     };
   }
 
-  let data;
   try {
-    data = await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: "Arham Saqeef <onboarding@resend.dev>",
       to: "nilufahmed@gmail.com",
       subject: "Message from contact form",
@@ -49,13 +48,19 @@ export const sendEmail = async (formData: FormData) => {
         senderEmail: senderEmail,
       }),
     });
+
+    if (error) {
+      return {
+        error: getErrorMessage(error),
+      };
+    }
+
+    return {
+      data,
+    };
   } catch (error: unknown) {
     return {
       error: getErrorMessage(error),
     };
   }
-
-  return {
-    data,
-  };
 };
