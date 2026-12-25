@@ -8,6 +8,7 @@ import { motion } from 'framer-motion'
 import { BsArrowRight } from "react-icons/bs";
 import { HiDownload } from "react-icons/hi";
 import { FaGithubSquare } from "react-icons/fa";
+import { FaFacebookSquare } from "react-icons/fa";
 
 import { useSectionInView } from '@/lib/hooks';
 import { useActiveSectionContext } from '@/context/active-section-context';
@@ -98,6 +99,15 @@ export default function Intro() {
               rel="noopener noreferrer"
             >
               <FaGithubSquare />
+            </a>
+
+            <a
+              className="icon-btn flex h-12 w-12 items-center justify-center text-xl focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer"
+              href="https://facebook.com/nilufa.ahmed"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FaFacebookSquare />
             </a>
           </motion.div>
         </motion.div>
