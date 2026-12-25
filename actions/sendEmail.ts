@@ -1,15 +1,9 @@
 "use server";
 
-//re_QHjmQcU9_MFFHdiJGEvfpDqcRXsCAnBZM
-
 import React from "react";
 import { Resend } from "resend";
 import { validateString, getErrorMessage } from "@/lib/utils";
 import ContactFormEmail from "@/email/contact-form-email";
-
-const resend = process.env.RESEND_API_KEY
-  ? new Resend(process.env.RESEND_API_KEY)
-  : null;
 
 export const sendEmail = async (formData: FormData) => {
   const senderEmail = formData.get("senderEmail");
@@ -27,9 +21,19 @@ export const sendEmail = async (formData: FormData) => {
     };
   }
 
-  if (!resend) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey || !apiKey.trim()) {
     return {
       error: "Email service is not configured. Please add a RESEND_API_KEY.",
+    };
+  }
+
+  let resend;
+  try {
+    resend = new Resend(apiKey.trim());
+  } catch (error: unknown) {
+    return {
+      error: getErrorMessage(error),
     };
   }
 
