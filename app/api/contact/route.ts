@@ -1,13 +1,18 @@
 import { Resend } from "resend";
 import React from "react";
-import { validateString, getErrorMessage } from "@/lib/utils";
+import { validateEmail, validateString, getErrorMessage } from "@/lib/utils";
 import ContactFormEmail from "@/email/contact-form-email";
 
 export const POST = async (request: Request) => {
-  const body = await request.json();
-  const { senderEmail, message } = body;
+  let body: { senderEmail?: unknown; message?: unknown };
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ error: "Invalid request body" }, { status: 400 });
+  }
+  const { senderEmail, message } = body ?? {};
 
-  if (!validateString(senderEmail, 500)) {
+  if (!validateEmail(senderEmail, 500)) {
     return Response.json({ error: "Invalid sender email" }, { status: 400 });
   }
   if (!validateString(message, 5000)) {
@@ -30,7 +35,7 @@ export const POST = async (request: Request) => {
   }
 
   try {
-    const data = await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: "Arham Saqeef <onboarding@resend.dev>",
       to: "nilufahmed@gmail.com",
       subject: "Message from contact form",
@@ -40,6 +45,10 @@ export const POST = async (request: Request) => {
         senderEmail: senderEmail,
       }),
     });
+
+    if (error) {
+      return Response.json({ error: getErrorMessage(error) }, { status: 500 });
+    }
 
     return Response.json({ data });
   } catch (error) {
