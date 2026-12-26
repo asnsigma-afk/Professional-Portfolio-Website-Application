@@ -14,15 +14,23 @@ export default function ParticlesBackground() {
   useEffect(() => {
     let cancelled = false;
 
+    // Skip the animation for users who ask for less motion.
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reducedMotion) return;
+
     import("particles.js").then(() => {
       if (cancelled || !window.particlesJS) return;
       if (document.querySelector("#particles-js canvas")) return;
 
+      const isMobile = window.innerWidth < 768;
+
       window.particlesJS("particles-js", {
         particles: {
           number: {
-            value: 110,
-            density: { enable: true, value_area: 900 },
+            value: isMobile ? 45 : 110,
+            density: { enable: true, value_area: isMobile ? 700 : 900 },
           },
           color: { value: PURPLE },
           shape: { type: "circle" },
@@ -38,7 +46,7 @@ export default function ParticlesBackground() {
           },
           line_linked: {
             enable: true,
-            distance: 150,
+            distance: isMobile ? 110 : 150,
             color: PURPLE,
             opacity: 0.55,
             width: 1.2,
@@ -62,7 +70,8 @@ export default function ParticlesBackground() {
             resize: true,
           },
         },
-        retina_detect: true,
+        // Sharp particles on large screens only. Mobile keeps 1x for speed.
+        retina_detect: !isMobile,
       });
     });
 
