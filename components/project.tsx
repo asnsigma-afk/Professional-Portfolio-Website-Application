@@ -26,10 +26,10 @@ export default function Project({
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0.6, scale: 0.8 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: false, amount: 0.35 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
       className="group mb-3 sm:mb-8 last:mb-0"
     >
       <section className="chip-panel max-w-[75rem] overflow-hidden p-5 sm:p-10 grid sm:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)] gap-6 sm:gap-8 items-start sm:justify-between transition">
@@ -83,10 +83,10 @@ export default function Project({
         <div className="flex justify-end items-start self-start h-full">
           <Image
             src={imageUrl}
-            alt="Project I worked on"
+            alt={`${title} preview`}
             sizes="(max-width: 640px) 90vw, 28rem"
-            quality={95}
-            className="w-full max-w-[28rem] border border-[color:var(--line)] glow-ring transition group-hover:scale-[1.03] group-hover:translate-y-2"
+            quality={85}
+            className="w-full max-w-[28rem] border border-[color:var(--line)] glow-ring transition-transform duration-300 group-hover:scale-[1.03]"
           />
         </div>
       </section>
