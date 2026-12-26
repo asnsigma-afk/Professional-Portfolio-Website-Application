@@ -15,20 +15,20 @@ export default function Header() {
     <header className="fixed top-0 left-0 w-full z-[99999] isolate">
       <nav className="glass-panel fixed top-0 left-1/2 z-[99999] w-full -translate-x-1/2 px-3 py-3 sm:top-6 sm:flex sm:h-[3.25rem] sm:w-[min(90vw,44rem)] sm:items-center sm:justify-center sm:px-4 sm:py-0">
         <motion.ul
-          className="flex w-full flex-wrap items-center justify-center gap-x-1 gap-y-1 pr-14 text-[0.8rem] font-medium text-[color:var(--muted)] sm:flex-nowrap sm:gap-4 sm:pr-0 sm:text-[0.85rem]"
+          className="no-scrollbar flex w-full flex-nowrap items-center justify-start gap-0.5 overflow-x-auto pr-14 text-[0.8rem] font-medium text-[color:var(--muted)] sm:justify-center sm:gap-4 sm:overflow-visible sm:pr-0 sm:text-[0.85rem]"
           initial={{ y: -100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
         >
           {links.map((link) => (
             <motion.li
-              className="relative flex items-center justify-center"
+              className="relative flex shrink-0 items-center justify-center"
               key={link.hash}
               initial={{ y: -100, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
             >
               <Link
                 className={clsx(
-                  "relative flex items-center justify-center px-3 py-2 transition text-[color:var(--muted)] hover:text-[color:var(--text)]",
+                  "relative flex items-center justify-center whitespace-nowrap px-2.5 py-2 transition-colors text-[color:var(--muted)] hover:text-[color:var(--text)] sm:px-3",
                   {
                     "text-[color:var(--text)]": activeSection === link.name,
                   }
