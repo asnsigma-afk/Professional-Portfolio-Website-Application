@@ -7,6 +7,7 @@ import ThemeContextProvider from "@/context/theme-context";
 import { Toaster } from "react-hot-toast";
 import ParticlesBackground from "@/components/particles-background";
 import MotionProvider from "@/components/motion-provider";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 // Using system fonts to avoid remote Google Fonts fetch during build
 
@@ -46,6 +47,7 @@ export default function RootLayout({
             </ActiveSectionContextProvider>
           </ThemeContextProvider>
         </MotionProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
