@@ -8,6 +8,7 @@ import chessClubImg from "@/public/chess_club.webp";
 import codingalCertificateImg from "@/public/codingal_certificate.webp";
 import mathTestImg from "@/public/math_test.webp";
 import gtInvitationImg from "@/public/gt_invitation.webp";
+import swimmingImg from "@/public/swimming.webp";
 
 export type ExperienceEntry = {
   title: string;
@@ -119,7 +120,7 @@ export const activitiesData = [
     organization: "P.S. 121",
     date: "October 14, 2026",
     description:
-      "I scored 96% (top 10%) on the 4th Grade Math & Reading Test. My teacher marked it: Pass - Outstanding work, Arham!",
+      "I was in the top 10 in Math, Coding & AI, and Reading. My math is at the 8th grade level.",
     tags: ["Award", "Math", "Reading"],
     imageUrl: mathTestImg,
   },
@@ -140,6 +141,15 @@ export const activitiesData = [
       "I play chess and learn strategy in the Chess Club at P.S. 121.",
     tags: ["Club", "Chess"],
     imageUrl: chessClubImg,
+  },
+  {
+    title: "Swimming",
+    organization: "Take Me to the Water",
+    date: "2026",
+    description:
+      "I swim at Take Me to the Water. I am learning water safety and how to swim.",
+    tags: ["Sport", "Swimming"],
+    imageUrl: swimmingImg,
   },
 ] as const;
 
