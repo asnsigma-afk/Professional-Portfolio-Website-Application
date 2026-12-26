@@ -62,6 +62,14 @@ export const experiencesData: ExperienceEntry[] = [
     date: "December 23, 2026",
   },
   {
+    title: "Chess Club",
+    company: "P.S. 121 · Member",
+    location: "New York City, NY",
+    description: "I play chess and learn strategy in the Chess Club at P.S. 121.",
+    icon: React.createElement(CgWorkAlt),
+    date: "September 10, 2026",
+  },
+  {
     title: "Gifted and Talented Program",
     company: "P.S. 121 · Student",
     location: "New York City, NY",
@@ -69,14 +77,6 @@ export const experiencesData: ExperienceEntry[] = [
       "I am in the Gifted and Talented program at P.S. 121. My reading level is O (6th grade level), and my favorite subject is Math.",
     icon: React.createElement(LuGraduationCap),
     date: "September 13, 2021",
-  },
-  {
-    title: "Chess Club",
-    company: "P.S. 121 · Member",
-    location: "New York City, NY",
-    description: "I play chess and learn strategy in the Chess Club at P.S. 121.",
-    icon: React.createElement(CgWorkAlt),
-    date: "September 10, 2026",
   },
 ] as const;
 
