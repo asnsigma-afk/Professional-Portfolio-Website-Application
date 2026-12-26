@@ -5,7 +5,6 @@ import Footer from "@/components/footer";
 import ThemeSwitch from "@/components/theme-switch";
 import ThemeContextProvider from "@/context/theme-context";
 import { Toaster } from "react-hot-toast";
-import ParticlesBackground from "@/components/particles-background";
 import MotionProvider from "@/components/motion-provider";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -39,8 +38,6 @@ export default function RootLayout({
         </Script>
       </head>
       <body className={`app-shell text-[color:var(--text)] relative pt-28 sm:pt-36`}>
-
-        <ParticlesBackground />
 
         <MotionProvider>
           <ThemeContextProvider>
