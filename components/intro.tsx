@@ -145,8 +145,16 @@ export default function Intro() {
         transition={{ type: "tween", duration: 0.5, delay: 0.45 }}
       >
         <motion.div
-          animate={{ y: [0, -18, 0] }}
-          transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+          initial={{ y: -320, opacity: 0 }}
+          animate={{
+            y: [-320, 0, -24, 0, -16, 0, -10, 0, -5, 0],
+            opacity: [0, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+          }}
+          transition={{
+            duration: 1.9,
+            times: [0, 0.22, 0.32, 0.42, 0.52, 0.62, 0.72, 0.82, 0.9, 1],
+            ease: "easeOut",
+          }}
           className="will-change-transform"
         >
           <motion.div
