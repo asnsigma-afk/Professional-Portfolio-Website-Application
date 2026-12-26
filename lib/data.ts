@@ -3,7 +3,7 @@ import { CgWorkAlt } from "react-icons/cg";
 import { LuGraduationCap } from "react-icons/lu";
 import lexiconIconImg from "@/public/lexicon_icon.png";
 import dadBirthdayImg from "@/public/dad_birthday.png";
-import rmtdevImg from "@/public/snake.png";
+import powerPilotImg from "@/public/power_pilot.png";
 import hackathonTeamImg from "@/public/Hackathon Team.jpeg";
 import sharktankImg from "@/public/sharktank.jpg";
 import epicLabImg from "@/public/Epic Lab.jpg";
@@ -94,7 +94,7 @@ export const projectsData = [
     description:
       "Power Pilot is an iPhone app concept and SwiftUI prototype that switches phone performance profiles fast: Battery Saver, Balanced, Performance, and Custom. It uses Apple frameworks only (SwiftUI, Foundation, and UIKit) and has no third-party SDKs. The prototype has a view-model architecture, typed setting models, real-time Low Power Mode updates, a recommendation checklist, and automatic switch to Custom when I edit a preset. It also includes an IPA build script for Xcode.",
     tags: ["Swift", "SwiftUI", "iOS"],
-    imageUrl: rmtdevImg,
+    imageUrl: powerPilotImg,
   },
   {
     title: "Dad's 47th Birthday Program",
