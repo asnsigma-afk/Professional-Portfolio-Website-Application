@@ -38,7 +38,7 @@ export default function Project({
           <ul className="flex flex-wrap mt-4 gap-2">
             {tags.map((tag, index) => (
               <li
-                className="tag-chip px-3 py-1 text-[0.7rem] uppercase tracking-wider"
+                className="tag-chip px-3 py-1 text-[0.7rem] tracking-wide"
                 key={index}
               >
                 {tag}
