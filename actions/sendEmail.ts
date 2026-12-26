@@ -2,10 +2,16 @@
 
 import React from "react";
 import { Resend } from "resend";
+import { checkBotId } from "botid/server";
 import { validateEmail, validateString, getErrorMessage } from "@/lib/utils";
 import ContactFormEmail from "@/email/contact-form-email";
 
 export const sendEmail = async (formData: FormData) => {
+  const verification = await checkBotId();
+  if (verification.isBot) {
+    return { error: "Access denied" };
+  }
+
   const senderEmail = formData.get("senderEmail");
   const message = formData.get("message");
 
