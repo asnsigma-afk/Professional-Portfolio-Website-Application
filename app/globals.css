@@ -180,7 +180,6 @@ body.app-shell > *:not(header):not(.theme-toggle):not(.particles-bg) {
 }
 
 .glossy-toggle {
-  position: relative;
   overflow: hidden;
   border-radius: 9999px;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.42), var(--surface) 55%, rgba(255, 255, 255, 0.12));
