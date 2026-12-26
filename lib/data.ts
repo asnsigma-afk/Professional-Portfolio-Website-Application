@@ -59,7 +59,7 @@ export const experiencesData: ExperienceEntry[] = [
     description:
       "Learning Artificial Intelligence and coding at Codingal. Earned the AI & Coding Star certificate and scored in the top 10% of the AI & coding test, which moved me up to the Grade 5 level.",
     icon: React.createElement(CgWorkAlt),
-    date: "Present",
+    date: "December 23, 2026",
   },
   {
     title: "Gifted and Talented Program",
@@ -68,7 +68,7 @@ export const experiencesData: ExperienceEntry[] = [
     description:
       "I am in the Gifted and Talented program at P.S. 121. My reading level is O (6th grade level), and my favorite subject is Math.",
     icon: React.createElement(LuGraduationCap),
-    date: "Present",
+    date: "September 13, 2021",
   },
   {
     title: "Chess Club",
@@ -76,7 +76,7 @@ export const experiencesData: ExperienceEntry[] = [
     location: "New York City, NY",
     description: "I play chess and learn strategy in the Chess Club at P.S. 121.",
     icon: React.createElement(CgWorkAlt),
-    date: "Present",
+    date: "September 10, 2026",
   },
 ] as const;
 
@@ -101,7 +101,7 @@ export const activitiesData = [
   {
     title: "AI & Coding Star Certificate",
     organization: "Codingal",
-    date: "Present",
+    date: "December 23, 2026",
     description:
       "I earned the AI & Coding Star certificate from Codingal for my AI and coding class.",
     tags: ["Award", "AI", "Coding"],
@@ -110,7 +110,7 @@ export const activitiesData = [
   {
     title: "Top 10% in AI & Coding Test",
     organization: "Codingal",
-    date: "Present",
+    date: "December 23, 2026",
     description:
       "I scored in the top 10% of the AI & coding test, so I moved up to the Grade 5 level.",
     tags: ["Award", "AI", "Coding"],
@@ -119,7 +119,7 @@ export const activitiesData = [
   {
     title: "Gifted and Talented Program",
     organization: "P.S. 121",
-    date: "Present",
+    date: "September 13, 2021",
     description:
       "I am part of the Gifted and Talented program at P.S. 121 in New York City.",
     tags: ["School", "Gifted and Talented"],
@@ -128,7 +128,7 @@ export const activitiesData = [
   {
     title: "Chess Club",
     organization: "P.S. 121",
-    date: "Present",
+    date: "September 10, 2026",
     description:
       "I play chess and learn strategy in the Chess Club at P.S. 121.",
     tags: ["Club", "Chess"],
@@ -137,7 +137,7 @@ export const activitiesData = [
   {
     title: "Codingal AI & Coding Class",
     organization: "Codingal",
-    date: "Present",
+    date: "December 23, 2026",
     description:
       "I take an AI and coding class at Codingal where I learn how Artificial Intelligence works.",
     tags: ["Class", "AI", "Coding"],
