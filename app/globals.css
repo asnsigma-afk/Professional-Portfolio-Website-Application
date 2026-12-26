@@ -76,6 +76,7 @@ html.dark {
 html,
 body {
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -83,6 +84,44 @@ body {
   color: var(--text);
   font-family: var(--font-sans), sans-serif;
   text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Remove the double-tap delay on touch screens */
+a,
+button {
+  touch-action: manipulation;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smaller timeline text boxes on phones */
+@media (max-width: 640px) {
+  .vertical-timeline-element-content {
+    padding: 1.1rem 1.15rem !important;
+  }
+}
+
+/* Respect the user's reduced motion setting */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 body.app-shell {
