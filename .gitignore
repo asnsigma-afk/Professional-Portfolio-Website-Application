@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# generated images
+/public/swimming.webp
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
