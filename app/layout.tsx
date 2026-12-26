@@ -8,6 +8,7 @@ import { Toaster } from "react-hot-toast";
 import ParticlesBackground from "@/components/particles-background";
 import MotionProvider from "@/components/motion-provider";
 import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
 
 // Using system fonts to avoid remote Google Fonts fetch during build
 
@@ -31,6 +32,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="!scroll-smooth">
+      <head>
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.classList.remove('dark');}else{document.documentElement.classList.add('dark');}}catch(e){document.documentElement.classList.add('dark');}})();`}
+        </Script>
+      </head>
       <body className={`app-shell text-[color:var(--text)] relative pt-28 sm:pt-36`}>
 
         <ParticlesBackground />
