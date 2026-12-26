@@ -97,6 +97,7 @@ export default function Intro() {
               href="https://github.com/asnsigma-afk"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="GitHub profile"
             >
               <FaGithubSquare />
             </a>
@@ -106,6 +107,7 @@ export default function Intro() {
               href="https://facebook.com/nilufa.ahmed"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Facebook profile"
             >
               <FaFacebookSquare />
             </a>
@@ -125,7 +127,7 @@ export default function Intro() {
               width={520}
               height={640}
               sizes="(max-width: 1024px) 90vw, 26rem"
-              quality={95}
+              quality={85}
               priority={true}
               className="w-full h-auto object-contain"
             />
@@ -155,9 +157,9 @@ export default function Intro() {
               alt="Twistient"
               width={320}
               height={320}
-              sizes="320px"
-              quality={95}
-              className="w-80 h-80 object-contain"
+              sizes="(max-width: 640px) 224px, 320px"
+              quality={80}
+              className="w-56 h-56 sm:w-80 sm:h-80 object-contain"
             />
           </motion.div>
         </motion.div>
