@@ -1,7 +1,8 @@
 import React from "react";
 import { CgWorkAlt } from "react-icons/cg";
 import { LuGraduationCap } from "react-icons/lu";
-import wordanalyticsImg from "@/public/portweb3.png";
+import lexiconIconImg from "@/public/lexicon_icon.png";
+import dadBirthdayImg from "@/public/dad_birthday.png";
 import rmtdevImg from "@/public/snake.png";
 import hackathonTeamImg from "@/public/Hackathon Team.jpeg";
 import sharktankImg from "@/public/sharktank.jpg";
@@ -82,18 +83,25 @@ export const experiencesData: ExperienceEntry[] = [
 
 export const projectsData = [
   {
-    title: "Dictionary Program",
+    title: "Lexicon Dictionary Program",
     description:
-      "A dictionary program that I built to look up words and their meanings. I keep improving it as I learn more Python.",
-    tags: ["Python", "Dictionary"],
-    imageUrl: wordanalyticsImg,
+      "Lexicon is an offline-first English dictionary for Windows (x64 and x86) that I built with Electron and plain HTML, CSS, and JavaScript. It holds 624,114 words and 692,451 senses from WordNet 3.1, Webster's 1913, WordNet 2025+, and Wiktionary. It has instant search with prefix and typo suggestions, A–Z browse, Word of the Day, saved words, recently viewed, copy definition, and read-aloud speech. It also includes synonyms and antonyms, slang and abbreviations, light and dark themes, and optional online extras for missing words. It has its own JSON API and Windows installers (.exe and .msi) plus a portable zip.",
+    tags: ["Electron", "JavaScript", "Dictionary", "Windows"],
+    imageUrl: lexiconIconImg,
   },
   {
-    title: "iOS App",
+    title: "Power Pilot iOS App",
     description:
-      "An iOS app made with Swift. I am learning how to build apps for iPhone and make them easy to use.",
-    tags: ["Swift", "iOS"],
+      "Power Pilot is an iPhone app concept and SwiftUI prototype that switches phone performance profiles fast: Battery Saver, Balanced, Performance, and Custom. It uses Apple frameworks only (SwiftUI, Foundation, and UIKit) and has no third-party SDKs. The prototype has a view-model architecture, typed setting models, real-time Low Power Mode updates, a recommendation checklist, and automatic switch to Custom when I edit a preset. It also includes an IPA build script for Xcode.",
+    tags: ["Swift", "SwiftUI", "iOS"],
     imageUrl: rmtdevImg,
+  },
+  {
+    title: "Dad's 47th Birthday Program",
+    description:
+      "A Windows program I made with the Antigravity CLI for my dad's 47th birthday. It is a C# app (.exe) that plays a full animated birthday show: slides with code-style comments, lyrics like happy birth day to you, a 3-tier cake with candles, a music progress bar, and a code-themed background.",
+    tags: ["C#", ".exe", "Antigravity CLI"],
+    imageUrl: dadBirthdayImg,
   },
 ] as const;
 
@@ -148,7 +156,7 @@ export const activitiesData = [
 export const skillGroups = [
   {
     title: "Coding",
-    items: ["Python", "Swift", "Dictionary program", "iOS app"],
+    items: ["Python", "JavaScript", "C#", "Swift", "SwiftUI", "Electron"],
   },
   {
     title: "Artificial Intelligence",
