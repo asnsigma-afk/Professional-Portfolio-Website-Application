@@ -47,7 +47,9 @@ export default function Intro() {
           </p>
           <p className="mt-3 text-base sm:text-lg text-[color:var(--muted)]">
             One day I want to be a software or computer engineer because I am
-            very interested in how computers work and I want to help everyone.
+            very interested in how computers work. I want to help people
+            understand computers, as it will be a crucial part of people&apos;s
+            lives in the future.
           </p>
 
           <div className="mt-6 flex flex-wrap justify-center lg:justify-start gap-2 text-xs sm:text-sm">
@@ -91,25 +93,27 @@ export default function Intro() {
             </a>
 
 
-            <a
-              className="icon-btn flex h-12 w-12 items-center justify-center text-xl focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer"
-              href="https://github.com/asnsigma-afk"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub profile"
-            >
-              <FaGithubSquare />
-            </a>
+            <div className="flex items-center gap-3">
+              <a
+                className="icon-btn flex h-12 w-12 items-center justify-center text-xl focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer"
+                href="https://github.com/asnsigma-afk"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+              >
+                <FaGithubSquare />
+              </a>
 
-            <a
-              className="icon-btn flex h-12 w-12 items-center justify-center text-xl focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer"
-              href="https://facebook.com/nilufa.ahmed"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook profile"
-            >
-              <FaFacebookSquare />
-            </a>
+              <a
+                className="icon-btn flex h-12 w-12 items-center justify-center text-xl focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer"
+                href="https://facebook.com/nilufa.ahmed"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook profile"
+              >
+                <FaFacebookSquare />
+              </a>
+            </div>
           </motion.div>
         </motion.div>
 
