@@ -17,7 +17,6 @@ export default function About() {
 
 
 
-
   return (
 
     <motion.section
@@ -31,17 +30,27 @@ export default function About() {
       {/*Every section needs to get added to the page file we can use Section Heading for each section as a shortcut*/} 
       <SectionHeading>About Me</SectionHeading>
       <p className="mb-3">
-        I&apos;m an electrical and computer engineering student passionate about <span className="font-medium">embedded systems, hardware-software co-design, semiconductor technology, automation, and secure computing</span>. Through engineering projects and internships, I&apos;ve developed experience with <span className="font-medium">firmware, hardware integration, systems engineering, and software development</span>.
+        I am a <span className="font-medium">9-year-old 4th grader</span> in the{" "}
+        <span className="font-medium">Gifted and Talented program at P.S. 121</span>{" "}
+        in New York City. I love to code and learn how{" "}
+        <span className="font-medium">Artificial Intelligence (AI)</span> works.
       </p>
-      <p className="mb-8">
-        Outside of engineering, I enjoy <span className="font-medium">hiking, traveling, trying new activities, producing digital music, and exploring 3D design workflows</span>. I value meeting new people, building meaningful connections, and forming lifelong friendships.
-      </p>
-
       <p className="mb-3">
-        I&apos;m pursuing opportunities in <span className="font-medium">embedded systems, semiconductor manufacturing, systems engineering, aerospace, cybersecurity, and software development</span>. I&apos;m especially interested in building reliable, secure, and practical technology that connects hardware and software.
+        I am good at <span className="font-medium">coding in Python and Swift</span>,{" "}
+        <span className="font-medium">understanding Artificial Intelligence</span>,{" "}
+        <span className="font-medium">reading above my grade level</span>, and{" "}
+        <span className="font-medium">speaking English and Bangla</span>.
+      </p>
+      <p className="mb-3">
+        At school, my favorite subject is <span className="font-medium">Math</span>,
+        and my reading level is <span className="font-medium">O (6th grade level)</span>.
+        I am in the <span className="font-medium">Chess Club</span> and take an{" "}
+        <span className="font-medium">AI and coding class at Codingal</span>.
       </p>
       <p>
-        My long-term goal is to deepen my expertise in <span className="font-medium">embedded and cyber-physical systems, chip and GPU architecture, and AI-enabled engineering workflows</span> while contributing to impactful technical projects.
+        My dream goal is to become a{" "}
+        <span className="font-medium">software or computer engineer</span> and build
+        technology that helps everyone.
       </p>
     </motion.section>
   )

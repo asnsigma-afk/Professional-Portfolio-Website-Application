@@ -12,10 +12,10 @@ import ParticlesBackground from "@/components/particles-background";
 export const metadata = {
   metadataBase: new URL("https://arhamsaqeef.vercel.app"),
   title: "Arham Saqeef | Personal Portfolio",
-  description: "Arham Saqeef is a Computer Engineering student with 4 years of experience.",
+  description: "Arham Saqeef is a young coder and AI learner at P.S. 121 in New York City.",
   openGraph: {
     title: "Arham Saqeef | Personal Portfolio",
-    description: "Arham Saqeef is a Computer Engineering student with 4 years of experience.",
+    description: "Arham Saqeef is a young coder and AI learner at P.S. 121 in New York City.",
     url: "https://arhamsaqeef.vercel.app",
     siteName: "Arham Saqeef",
     type: "website",

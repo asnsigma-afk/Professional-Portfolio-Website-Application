@@ -33,9 +33,7 @@ const { ref} = useSectionInView('Skills');
         <section ref={ref} id="skills" className="mb-28 max-w-[62rem] scroll-mt-28 text-center sm:mb-40">
                 <SectionHeading>My Skills</SectionHeading>
                 <p className="mx-auto mb-8 max-w-3xl text-sm sm:text-base text-[color:var(--muted)]">
-                    Organized into nine focused domains spanning architecture, physical design,
-                    semiconductors, embedded systems and PCB design, firmware, AI, cloud,
-                    software, and collaboration.
+                    A few things I am good at and learning right now.
                 </p>
 
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

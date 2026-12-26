@@ -32,7 +32,7 @@ export default function Intro() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: "tween", duration: 0.5 }}
         >
-          <p className="hero-eyebrow">Artificial Intellegentice + Python</p>
+          <p className="hero-eyebrow">Artificial Intelligence + Python</p>
           <motion.h1
             className="hero-title font-display mt-4 text-2xl sm:text-3xl lg:text-4xl leading-tight font-bold"
             initial={{ opacity: 0, y: 40 }}
@@ -42,20 +42,20 @@ export default function Intro() {
             I am Arham Saqeef.
           </motion.h1>
           <p className="mt-4 text-base sm:text-lg text-[color:var(--muted)]">
-            Computer Engineering major with a Materials Science Engineering
-            minor at PS 121, building systems at the intersection of chip
-            design, embedded hardware, and real-world impact.
+            I am a 9-year-old 4th grader in the Gifted and Talented program at
+            P.S. 121. I love to code and learn how Artificial Intelligence (AI)
+            works.
           </p>
           <p className="mt-3 text-base sm:text-lg text-[color:var(--muted)]">
-            Looking for full-time roles in technology that improves lives and
-            expands the frontier of human capability.
+            One day I want to be a software or computer engineer because I am
+            very interested in how computers work and I want to help everyone.
           </p>
 
           <div className="mt-6 flex flex-wrap justify-center lg:justify-start gap-2 text-xs sm:text-sm">
             {[
-              "Medical devices & biomedical systems",
-              "Semiconductors & computer chips",
-              "Aerospace & space exploration",
+              "Coding in Python and Swift",
+              "Understanding Artificial Intelligence",
+              "Reading above my grade level",
             ].map((label) => (
               <span key={label} className="chip-pill px-3 py-1">
                 {label}
@@ -83,7 +83,7 @@ export default function Intro() {
 
             <a
               className="group btn-secondary px-7 py-3 flex items-center gap-2 outline-none focus:scale-110 hover:scale-110 active:scale-105 transition cursor-pointer"
-              href="/RidwanHaque_Resume.pdf"
+              href="/ArhamSaqeef_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
             >
