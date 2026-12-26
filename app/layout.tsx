@@ -6,6 +6,7 @@ import ThemeSwitch from "@/components/theme-switch";
 import ThemeContextProvider from "@/context/theme-context";
 import { Toaster } from "react-hot-toast";
 import ParticlesBackground from "@/components/particles-background";
+import MotionProvider from "@/components/motion-provider";
 
 // Using system fonts to avoid remote Google Fonts fetch during build
 
@@ -33,16 +34,18 @@ export default function RootLayout({
 
         <ParticlesBackground />
 
-        <ThemeContextProvider>
-          <ActiveSectionContextProvider>
-            <Header />
-            {children}
-            <Footer />
+        <MotionProvider>
+          <ThemeContextProvider>
+            <ActiveSectionContextProvider>
+              <Header />
+              {children}
+              <Footer />
 
-            <Toaster position="top-right" />
-            <ThemeSwitch />
-          </ActiveSectionContextProvider>
-        </ThemeContextProvider>
+              <Toaster position="bottom-center" />
+              <ThemeSwitch />
+            </ActiveSectionContextProvider>
+          </ThemeContextProvider>
+        </MotionProvider>
       </body>
     </html>
   );
