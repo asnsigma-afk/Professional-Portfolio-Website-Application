@@ -33,8 +33,8 @@
   --accent: #1e293b;
   --accent-2: #1e293b;
   --glow: rgba(30, 41, 59, 0.16);
-  --panel-shadow: 0 20px 48px rgba(2, 6, 23, 0.07);
-  --chip-shadow: 0 14px 34px rgba(2, 6, 23, 0.06);
+  --panel-shadow: 0 8px 24px rgba(2, 6, 23, 0.06);
+  --chip-shadow: 0 6px 18px rgba(2, 6, 23, 0.05);
   --grid: rgba(15, 23, 42, 0.05);
   --grid-strong: rgba(15, 23, 42, 0.1);
   --tag-bg: #eef2f7;
@@ -59,8 +59,8 @@ html.dark {
   --accent: #ffffff;
   --accent-2: #ffffff;
   --glow: rgba(255, 255, 255, 0.28);
-  --panel-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
-  --chip-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  --panel-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  --chip-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   --grid: rgba(160, 210, 255, 0.08);
   --grid-strong: rgba(255, 255, 255, 0.18);
   --tag-bg: rgba(3, 10, 18, 0.75);
@@ -155,10 +155,11 @@ body.app-shell > *:not(header):not(.theme-toggle):not(.particles-bg) {
 }
 
 .hero-eyebrow {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
-  color: var(--accent);
+  font-size: 0.8rem;
+  text-transform: none;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 600;
 }
 
 .section-title {
@@ -167,16 +168,16 @@ body.app-shell > *:not(header):not(.theme-toggle):not(.particles-bg) {
   align-items: center;
   gap: 0.75rem;
   font-family: var(--font-display), var(--font-sans), sans-serif;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-transform: none;
   color: var(--text);
 }
 
 .glass-panel {
   background: var(--surface);
   border: 1px solid var(--line);
-  box-shadow: var(--panel-shadow);
-  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.06);
+  backdrop-filter: blur(10px);
   border-radius: 1rem;
 }
 
@@ -258,7 +259,7 @@ html.dark .glossy-topbar::before {
   position: relative;
   background: var(--surface);
   border: 1px solid var(--line);
-  box-shadow: var(--chip-shadow);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.05);
   overflow: hidden;
   border-radius: 1rem;
 }
