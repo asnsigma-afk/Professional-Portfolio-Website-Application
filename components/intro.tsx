@@ -144,19 +144,7 @@ export default function Intro() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: "tween", duration: 0.5, delay: 0.45 }}
       >
-        <motion.div
-          initial={{ y: -320, opacity: 0 }}
-          animate={{
-            y: [-320, 0, -24, 0, -16, 0, -10, 0, -5, 0],
-            opacity: [0, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-          }}
-          transition={{
-            duration: 1.9,
-            times: [0, 0.22, 0.32, 0.42, 0.52, 0.62, 0.72, 0.82, 0.9, 1],
-            ease: "easeOut",
-          }}
-          className="will-change-transform"
-        >
+        <div className="twistient-drop will-change-transform">
           <motion.div
             whileHover={{ scale: 1.28 }}
             whileTap={{ scale: 0.98 }}
@@ -173,7 +161,7 @@ export default function Intro() {
               className="w-56 h-56 sm:w-80 sm:h-80 object-contain"
             />
           </motion.div>
-        </motion.div>
+        </div>
       </motion.div>
     </section>
   )
