@@ -86,7 +86,7 @@ export default function Project({
             alt={`${title} preview`}
             sizes="(max-width: 640px) 90vw, 28rem"
             quality={85}
-            className="w-full max-w-[28rem] border border-[color:var(--line)] glow-ring transition-transform duration-300 group-hover:scale-[1.03]"
+            className="w-full max-w-[28rem] rounded-2xl border border-[color:var(--line)] glow-ring transition-transform duration-300 group-hover:scale-[1.03]"
           />
         </div>
       </section>

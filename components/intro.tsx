@@ -123,7 +123,7 @@ export default function Intro() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ type: "tween", duration: 0.6, delay: 0.15 }}
         >
-          <div className="relative z-10 border border-[color:var(--line)] bg-[color:var(--surface)] p-4">
+          <div className="relative z-10 rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface)] p-4">
             <Image
               src="/newmephoto.png"
               alt="Arham Saqeef Portrait"

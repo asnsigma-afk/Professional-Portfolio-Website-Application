@@ -28,7 +28,7 @@ export default function Activities() {
             transition={{ duration: 0.4, delay: index * 0.05 }}
             viewport={{ once: true }}
           >
-            <div className="relative h-56 sm:h-64 w-full overflow-hidden border border-[color:var(--line)] glow-ring bg-[color:var(--surface-2)]">
+            <div className="relative h-56 sm:h-64 w-full overflow-hidden rounded-2xl border border-[color:var(--line)] glow-ring bg-[color:var(--surface-2)]">
               <Image
                 src={activity.imageUrl}
                 alt={activity.title}
