@@ -16,21 +16,21 @@ export default function Intro() {
  const {ref} = useSectionInView('Home', 0.5);
   const { setActiveSection, setTimeOfLastClick, } =
     useActiveSectionContext();
-  const twistientRef = useRef<HTMLDivElement>(null);
-  const [twistientVisible, setTwistientVisible] = useState(false);
+  const portraitRef = useRef<HTMLDivElement>(null);
+  const [portraitVisible, setPortraitVisible] = useState(false);
 
   useEffect(() => {
-    const node = twistientRef.current;
+    const node = portraitRef.current;
     if (!node) return;
     if (!("IntersectionObserver" in window)) {
-      setTwistientVisible(true);
+      setPortraitVisible(true);
       return;
     }
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setTwistientVisible(true);
+            setPortraitVisible(true);
             observer.disconnect();
           }
         });
@@ -126,8 +126,11 @@ export default function Intro() {
           </motion.div>
         </motion.div>
 
-        <motion.div className="relative mx-auto w-full max-w-[22rem] sm:max-w-[26rem]">
-          <div className="relative z-10 rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface)] p-4">
+        <div
+          ref={portraitRef}
+          className={`portrait-drop relative mx-auto w-full max-w-[22rem] sm:max-w-[26rem] ${portraitVisible ? "is-visible" : ""}`}
+        >
+          <div className="relative z-10 rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface)] p-4 portrait-hover">
             <Image
               src="/newmephoto.png"
               alt="Arham Saqeef Portrait"
@@ -139,22 +142,20 @@ export default function Intro() {
               className="w-full h-auto object-contain"
             />
           </div>
-        </motion.div>
+        </div>
       </div>
 
       <div className="mt-12 flex justify-center">
-        <div ref={twistientRef} className={`twistient-drop ${twistientVisible ? "is-visible" : ""}`}>
-          <div className="twistient-hover">
-            <Image
-              src="/twistient.png"
-              alt="Twistient"
-              width={320}
-              height={320}
-              sizes="(max-width: 640px) 224px, 320px"
-              quality={80}
-              className="w-56 h-56 sm:w-80 sm:h-80 object-contain"
-            />
-          </div>
+        <div className="twistient-hover">
+          <Image
+            src="/twistient.png"
+            alt="Twistient"
+            width={320}
+            height={320}
+            sizes="(max-width: 640px) 224px, 320px"
+            quality={80}
+            className="w-56 h-56 sm:w-80 sm:h-80 object-contain"
+          />
         </div>
       </div>
     </section>
