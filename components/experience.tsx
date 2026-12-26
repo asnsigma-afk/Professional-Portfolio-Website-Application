@@ -44,7 +44,7 @@ export default function Experience() {
                   height: "100%",
                   display: "block",
                   padding: shouldEnlargeLogo ? 0 : 4,
-                  borderRadius: 0,
+                  borderRadius: 12,
                   background: "transparent",
                 }}
               />
@@ -61,7 +61,7 @@ export default function Experience() {
                 boxShadow: "none",
                 fontSize: "1rem",
                 padding: shouldEnlargeLogo ? 0 : "6px",
-                borderRadius: 0,
+                borderRadius: 12,
                 width: shouldEnlargeLogo ? 58 : 48,
                 height: shouldEnlargeLogo ? 58 : 48,
                 display: "flex",
@@ -86,7 +86,7 @@ export default function Experience() {
                   border: "1px solid var(--line)",
                   textAlign: "left",
                   padding: "1.3rem 2rem",
-                  borderRadius: 0,
+                  borderRadius: 12,
                 }}
                 contentArrowStyle={{
                   borderRight: "0.4rem solid var(--line)",
