@@ -43,7 +43,7 @@ export default function Header() {
 
                 {link.name === activeSection && (
                   <motion.span
-                    className="bg-[color:var(--surface-2)] border border-[color:var(--line)] rounded-none absolute inset-0 z-0"
+                    className="bg-[color:var(--surface-2)] border border-[color:var(--line)] rounded-lg absolute inset-0 z-0"
                     layoutId="activeSection"
                     transition={{
                       type: "spring",

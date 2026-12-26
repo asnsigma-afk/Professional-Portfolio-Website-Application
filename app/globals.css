@@ -177,6 +177,7 @@ body.app-shell > *:not(header):not(.theme-toggle):not(.particles-bg) {
   border: 1px solid var(--line);
   box-shadow: var(--panel-shadow);
   backdrop-filter: blur(16px);
+  border-radius: 1rem;
 }
 
 .glossy-toggle {
@@ -259,6 +260,7 @@ html.dark .glossy-topbar::before {
   border: 1px solid var(--line);
   box-shadow: var(--chip-shadow);
   overflow: hidden;
+  border-radius: 1rem;
 }
 
 .chip-panel::after {
@@ -281,6 +283,7 @@ html.dark .glossy-topbar::before {
   background: var(--accent);
   color: var(--surface-solid);
   border: 1px solid var(--line);
+  border-radius: 0.75rem;
 }
 
 html.dark .btn-primary {
@@ -293,6 +296,7 @@ html.dark .btn-primary {
   border: 1px solid var(--line);
   box-shadow: var(--chip-shadow);
   backdrop-filter: blur(12px);
+  border-radius: 0.75rem;
 }
 
 .icon-btn {
@@ -300,24 +304,28 @@ html.dark .btn-primary {
   color: var(--icon-text);
   border: 1px solid var(--line);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  border-radius: 9999px;
 }
 
 .tag-chip {
   background: var(--tag-bg);
   color: var(--tag-text);
   border: 1px solid var(--tag-border);
+  border-radius: 0.5rem;
 }
 
 .chip-pill {
   background: var(--surface-2);
   border: 1px solid var(--line);
   color: var(--text);
+  border-radius: 9999px;
 }
 
 .field-input {
   background: var(--field-bg);
   border: 1px solid var(--line);
   color: var(--text);
+  border-radius: 0.75rem;
 }
 
 .glow-ring {
