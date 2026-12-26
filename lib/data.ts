@@ -4,11 +4,10 @@ import { LuGraduationCap } from "react-icons/lu";
 import lexiconIconImg from "@/public/lexicon_icon.png";
 import dadBirthdayImg from "@/public/dad_birthday.png";
 import powerPilotImg from "@/public/power_pilot.png";
-import hackathonTeamImg from "@/public/Hackathon Team.jpeg";
-import sharktankImg from "@/public/sharktank.jpg";
-import epicLabImg from "@/public/Epic Lab.jpg";
-import icFabTeamV2Img from "@/public/IC Fab Team V2.png";
-import ugaAstroResearchImg from "@/public/uga astro research.jpg";
+import chessClubImg from "@/public/chess_club.webp";
+import codingalCertificateImg from "@/public/codingal_certificate.webp";
+import mathTestImg from "@/public/math_test.webp";
+import gtInvitationImg from "@/public/gt_invitation.webp";
 
 export type ExperienceEntry = {
   title: string;
@@ -111,18 +110,18 @@ export const activitiesData = [
     organization: "Codingal",
     date: "December 23, 2026",
     description:
-      "I earned the AI & Coding Star certificate from Codingal for my AI and coding class.",
+      "I earned the AI & Coding Star certificate from Codingal for completing my first AI & Coding class. I ranked in the top 10% in the AI, coding & technology aptitude assessment and moved up to the Grade 5 level.",
     tags: ["Award", "AI", "Coding"],
-    imageUrl: hackathonTeamImg,
+    imageUrl: codingalCertificateImg,
   },
   {
-    title: "Top 10% in AI & Coding Test",
-    organization: "Codingal",
-    date: "December 23, 2026",
+    title: "4th Grade Math & Reading Test",
+    organization: "P.S. 121",
+    date: "October 14, 2026",
     description:
-      "I scored in the top 10% of the AI & coding test, so I moved up to the Grade 5 level.",
-    tags: ["Award", "AI", "Coding"],
-    imageUrl: sharktankImg,
+      "I scored 96% (top 10%) on the 4th Grade Math & Reading Test. My teacher marked it: Pass - Outstanding work, Arham!",
+    tags: ["Award", "Math", "Reading"],
+    imageUrl: mathTestImg,
   },
   {
     title: "Gifted and Talented Program",
@@ -131,7 +130,7 @@ export const activitiesData = [
     description:
       "I am part of the Gifted and Talented program at P.S. 121 in New York City.",
     tags: ["School", "Gifted and Talented"],
-    imageUrl: epicLabImg,
+    imageUrl: gtInvitationImg,
   },
   {
     title: "Chess Club",
@@ -140,16 +139,7 @@ export const activitiesData = [
     description:
       "I play chess and learn strategy in the Chess Club at P.S. 121.",
     tags: ["Club", "Chess"],
-    imageUrl: icFabTeamV2Img,
-  },
-  {
-    title: "Codingal AI & Coding Class",
-    organization: "Codingal",
-    date: "December 23, 2026",
-    description:
-      "I take an AI and coding class at Codingal where I learn how Artificial Intelligence works.",
-    tags: ["Class", "AI", "Coding"],
-    imageUrl: ugaAstroResearchImg,
+    imageUrl: chessClubImg,
   },
 ] as const;
 
