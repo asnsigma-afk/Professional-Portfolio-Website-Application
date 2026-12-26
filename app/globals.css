@@ -336,3 +336,43 @@ html.dark .btn-primary {
 .borderBlack {
   border: 1px solid var(--line);
 }
+
+@keyframes twistient-drop {
+  0% {
+    transform: translateY(-320px);
+    opacity: 0;
+  }
+  22% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  32% {
+    transform: translateY(-24px);
+  }
+  42% {
+    transform: translateY(0);
+  }
+  52% {
+    transform: translateY(-16px);
+  }
+  62% {
+    transform: translateY(0);
+  }
+  72% {
+    transform: translateY(-10px);
+  }
+  82% {
+    transform: translateY(0);
+  }
+  90% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.twistient-drop {
+  animation: twistient-drop 1.9s ease-out forwards;
+}
