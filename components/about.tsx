@@ -30,7 +30,8 @@ export default function About() {
       {/*Every section needs to get added to the page file we can use Section Heading for each section as a shortcut*/} 
       <SectionHeading>About Me</SectionHeading>
       <p className="mb-3">
-        I am a <span className="font-medium">9-year-old 4th grader</span> in the{" "}
+        I am <span className="font-medium">9 years old</span> and a{" "}
+        <span className="font-medium">4th grader</span> in the{" "}
         <span className="font-medium">Gifted and Talented program at P.S. 121</span>{" "}
         in New York City. I love to code and learn how{" "}
         <span className="font-medium">Artificial Intelligence (AI)</span> works.
