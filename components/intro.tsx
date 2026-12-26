@@ -3,7 +3,7 @@
 //we need to do this because we are using framer motion and next/image which are client components
 
 import Image from 'next/image'
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { BsArrowRight } from "react-icons/bs";
 import { HiDownload } from "react-icons/hi";
@@ -16,6 +16,30 @@ export default function Intro() {
  const {ref} = useSectionInView('Home', 0.5);
   const { setActiveSection, setTimeOfLastClick, } =
     useActiveSectionContext();
+  const twistientRef = useRef<HTMLDivElement>(null);
+  const [twistientVisible, setTwistientVisible] = useState(false);
+
+  useEffect(() => {
+    const node = twistientRef.current;
+    if (!node) return;
+    if (!("IntersectionObserver" in window)) {
+      setTwistientVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setTwistientVisible(true);
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
 
   return (
@@ -25,19 +49,9 @@ export default function Intro() {
       className="mb-24 w-full max-w-[72rem] scroll-mt-28"
     >
       <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-        <motion.div
-          className="hero-card chip-panel px-6 py-8 sm:px-10 sm:py-10 text-center lg:text-left"
-          initial={{ opacity: 0, y: 80 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ type: "tween", duration: 0.5 }}
-        >
+        <motion.div className="hero-card chip-panel px-6 py-8 sm:px-10 sm:py-10 text-center lg:text-left">
           <p className="hero-eyebrow">Artificial Intelligence + Python</p>
-          <motion.h1
-            className="hero-title font-display mt-4 text-2xl sm:text-3xl lg:text-4xl leading-tight font-bold"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ type: "tween", duration: 0.6, delay: 0.1 }}
-          >
+          <motion.h1 className="hero-title font-display mt-4 text-2xl sm:text-3xl lg:text-4xl leading-tight font-bold">
             I am Arham Saqeef.
           </motion.h1>
           <p className="mt-4 text-base sm:text-lg text-[color:var(--muted)]">
@@ -64,12 +78,7 @@ export default function Intro() {
             ))}
           </div>
 
-          <motion.div
-            className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 text-base font-medium"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-          >
+          <motion.div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 text-base font-medium">
             <a
               href="#contact"
               className="group btn-primary px-7 py-3 flex items-center gap-2 outline-none focus:scale-110 hover:scale-110 active:scale-105 transition"
@@ -117,12 +126,7 @@ export default function Intro() {
           </motion.div>
         </motion.div>
 
-        <motion.div
-          className="relative mx-auto w-full max-w-[22rem] sm:max-w-[26rem]"
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ type: "tween", duration: 0.6, delay: 0.15 }}
-        >
+        <motion.div className="relative mx-auto w-full max-w-[22rem] sm:max-w-[26rem]">
           <div className="relative z-10 rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface)] p-4">
             <Image
               src="/newmephoto.png"
@@ -139,7 +143,7 @@ export default function Intro() {
       </div>
 
       <div className="mt-12 flex justify-center">
-        <div className="twistient-drop">
+        <div ref={twistientRef} className={`twistient-drop ${twistientVisible ? "is-visible" : ""}`}>
           <div className="twistient-hover">
             <Image
               src="/twistient.png"

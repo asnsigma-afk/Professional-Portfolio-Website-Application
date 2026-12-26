@@ -372,7 +372,12 @@ html.dark .btn-primary {
 
 .twistient-drop {
   animation: twistient-drop 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  animation-play-state: paused;
   will-change: transform;
+}
+
+.twistient-drop.is-visible {
+  animation-play-state: running;
 }
 
 .twistient-hover {
