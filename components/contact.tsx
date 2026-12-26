@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import SectionHeading from "./section-heading";
 import { motion } from "framer-motion";
 import { useSectionInView } from "@/lib/hooks";
@@ -11,6 +11,7 @@ import toast from "react-hot-toast";
 
 export default function Contact() {
   const { ref } = useSectionInView("Contact");
+  const formRef = useRef<HTMLFormElement>(null);
 
 
   return (
@@ -45,6 +46,7 @@ export default function Contact() {
       </p>
 
       <form
+        ref={formRef}
         className="mt-10 flex flex-col"
         action={async (formData) => {
           const { error } = await sendEmail(formData);
@@ -54,6 +56,7 @@ export default function Contact() {
             return;
           }
 
+          formRef.current?.reset();
           toast.success("Email sent successfully!");
         }}
       >
@@ -64,6 +67,9 @@ export default function Contact() {
           required
           maxLength={500}
           placeholder="Your email"
+          aria-label="Your email"
+          autoComplete="email"
+          inputMode="email"
         />
         <textarea
           className="field-input h-52 my-3 p-4 transition-all focus:outline-none focus:ring-2 focus:ring-[color:var(--accent)]"
@@ -71,6 +77,7 @@ export default function Contact() {
           placeholder="Your message"
           required
           maxLength={5000}
+          aria-label="Your message"
         />
         <SubmitBtn />
       </form>
