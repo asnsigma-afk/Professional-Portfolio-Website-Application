@@ -337,7 +337,7 @@ html.dark .btn-primary {
   border: 1px solid var(--line);
 }
 
-@keyframes twistient-drop {
+@keyframes bounce-drop {
   0% {
     transform: translateY(-320px);
   }
@@ -370,14 +370,22 @@ html.dark .btn-primary {
   }
 }
 
-.twistient-drop {
-  animation: twistient-drop 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+.portrait-drop {
+  animation: bounce-drop 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
   animation-play-state: paused;
   will-change: transform;
 }
 
-.twistient-drop.is-visible {
+.portrait-drop.is-visible {
   animation-play-state: running;
+}
+
+.portrait-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait-hover:hover {
+  transform: scale(1.03);
 }
 
 .twistient-hover {
@@ -393,7 +401,7 @@ html.dark .btn-primary {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .twistient-drop {
+  .portrait-drop {
     animation-duration: 1.8s !important;
     animation-iteration-count: 1 !important;
   }
