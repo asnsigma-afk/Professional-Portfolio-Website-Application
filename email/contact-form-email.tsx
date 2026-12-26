@@ -28,7 +28,10 @@ export default function ContactFormEmail({
       <Tailwind>
         <Body className="bg-gray-100 text-black">
           <Container>
-            <Section className="bg-white borderBlack my-10 px-10 py-4">
+            <Section
+              className="bg-white my-10 px-10 py-4"
+              style={{ border: "1px solid #e5e7eb" }}
+            >
               <Heading className="leading-tight">
                 You received the following message from the contact form
               </Heading>

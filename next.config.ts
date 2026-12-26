@@ -5,10 +5,11 @@ const nextConfig: NextConfig = {
   compress: true,
   reactStrictMode: true,
   experimental: {
-    optimizePackageImports: ["react-icons"],
+    optimizePackageImports: ["react-icons", "framer-motion"],
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       {
         protocol: "https",
@@ -16,13 +17,6 @@ const nextConfig: NextConfig = {
       }
     ],
   },
-
-
-
-
 };
-
-
-
 
 export default nextConfig;

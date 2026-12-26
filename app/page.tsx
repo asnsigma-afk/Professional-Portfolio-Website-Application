@@ -6,10 +6,10 @@ import Skills from "@/components/skills";
 import Experience from "@/components/experience";
 import Contact from "@/components/contact";
 import Activities from "@/components/activities";
+import dynamic from "next/dynamic";
 
-
-import ProjectsApiDemo from "@/components/ProjectsApiDemo";
-import AddProjectDemo from "@/components/AddProjectsDemo";
+const ProjectsApiDemo = dynamic(() => import("@/components/ProjectsApiDemo"));
+const AddProjectDemo = dynamic(() => import("@/components/AddProjectsDemo"));
 
 export default function Home() {
   const showApiDemos = process.env.NEXT_PUBLIC_SHOW_API_DEMOS === "true";
@@ -30,5 +30,4 @@ export default function Home() {
     <Activities />
     <Contact />
   </main>
-
 }

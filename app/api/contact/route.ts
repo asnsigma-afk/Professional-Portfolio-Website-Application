@@ -1,9 +1,15 @@
 import { Resend } from "resend";
 import React from "react";
+import { checkBotId } from "botid/server";
 import { validateEmail, validateString, getErrorMessage } from "@/lib/utils";
 import ContactFormEmail from "@/email/contact-form-email";
 
 export const POST = async (request: Request) => {
+  const verification = await checkBotId();
+  if (verification.isBot) {
+    return Response.json({ error: "Access denied" }, { status: 403 });
+  }
+
   let body: { senderEmail?: unknown; message?: unknown };
   try {
     body = await request.json();

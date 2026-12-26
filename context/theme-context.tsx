@@ -33,7 +33,9 @@ export default function ThemeContextProvider({
   };
 
   useEffect(() => {
-    const localTheme = window.localStorage.getItem("theme") as Theme | null;
+    const stored = window.localStorage.getItem("theme");
+    const localTheme: Theme | null =
+      stored === "light" || stored === "dark" ? stored : null;
 
     if (localTheme) {
       setTheme(localTheme);

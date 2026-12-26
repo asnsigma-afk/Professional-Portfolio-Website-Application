@@ -23,6 +23,8 @@ export default function ActiveSectionContextProvider({
   const [timeOfLastClick, setTimeOfLastClick] = useState(0);
 
   useEffect(() => {
+    let frame = 0;
+
     const updateActiveSection = () => {
       // Keep the clicked section active while the page scrolls to it.
       if (Date.now() - timeOfLastClick < 800) return;
@@ -48,12 +50,22 @@ export default function ActiveSectionContextProvider({
       setActiveSection(current);
     };
 
+    // Batch scroll work into one update per animation frame.
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        updateActiveSection();
+      });
+    };
+
     updateActiveSection();
-    window.addEventListener("scroll", updateActiveSection, { passive: true });
-    window.addEventListener("resize", updateActiveSection);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      window.removeEventListener("scroll", updateActiveSection);
-      window.removeEventListener("resize", updateActiveSection);
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, [timeOfLastClick]);
 
