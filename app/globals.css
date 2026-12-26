@@ -15,7 +15,7 @@
   font-weight: 400 700;
   font-display: swap;
   src: url("/fonts/raleway-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root {
@@ -340,11 +340,9 @@ html.dark .btn-primary {
 @keyframes twistient-drop {
   0% {
     transform: translateY(-320px);
-    opacity: 0;
   }
   22% {
     transform: translateY(0);
-    opacity: 1;
   }
   32% {
     transform: translateY(-24px);
@@ -369,10 +367,29 @@ html.dark .btn-primary {
   }
   100% {
     transform: translateY(0);
-    opacity: 1;
   }
 }
 
 .twistient-drop {
-  animation: twistient-drop 1.9s ease-out forwards;
+  animation: twistient-drop 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  will-change: transform;
+}
+
+.twistient-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.twistient-hover:hover {
+  transform: scale(1.28);
+}
+
+.twistient-hover:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twistient-drop {
+    animation-duration: 1.8s !important;
+    animation-iteration-count: 1 !important;
+  }
 }

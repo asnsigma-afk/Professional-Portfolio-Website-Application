@@ -138,19 +138,9 @@ export default function Intro() {
         </motion.div>
       </div>
 
-      <motion.div
-        className="mt-12 flex justify-center"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ type: "tween", duration: 0.5, delay: 0.45 }}
-      >
-        <div className="twistient-drop will-change-transform">
-          <motion.div
-            whileHover={{ scale: 1.28 }}
-            whileTap={{ scale: 0.98 }}
-            transition={{ type: "spring", stiffness: 900, damping: 20, mass: 0.45 }}
-            className="will-change-transform"
-          >
+      <div className="mt-12 flex justify-center">
+        <div className="twistient-drop">
+          <div className="twistient-hover">
             <Image
               src="/twistient.png"
               alt="Twistient"
@@ -160,9 +150,9 @@ export default function Intro() {
               quality={80}
               className="w-56 h-56 sm:w-80 sm:h-80 object-contain"
             />
-          </motion.div>
+          </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }
