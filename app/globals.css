@@ -337,64 +337,6 @@ html.dark .btn-primary {
   border: 1px solid var(--line);
 }
 
-/* 4 bounces after the first fall. Total time: 6.1s.
-   Bounce 0 (fall): 0% -> 5.74%, constant speed (linear), 0.35s.
-   Bounce 1: 5.74% -> 18.03%, rise 0.375s, fall 0.375s.
-   Bounce 2: 18.03% -> 36.89%, rise 0.575s, fall 0.575s.
-   Bounce 3: 36.89% -> 63.93%, rise 0.825s, fall 0.825s.
-   Bounce 4: 63.93% -> 100%, rise 1.1s, fall 1.1s. */
-@keyframes bounce-drop {
-  0% {
-    transform: translateY(-115vh);
-    animation-timing-function: linear;
-  }
-  5.74% {
-    transform: translateY(0);
-    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
-  }
-  11.89% {
-    transform: translateY(-55vh);
-    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
-  }
-  18.03% {
-    transform: translateY(0);
-    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
-  }
-  27.46% {
-    transform: translateY(-27vh);
-    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
-  }
-  36.89% {
-    transform: translateY(0);
-    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
-  }
-  50.41% {
-    transform: translateY(-13vh);
-    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
-  }
-  63.93% {
-    transform: translateY(0);
-    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
-  }
-  81.97% {
-    transform: translateY(-6vh);
-    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
-  }
-  100% {
-    transform: translateY(0);
-  }
-}
-
-.portrait-drop {
-  animation: bounce-drop 6.1s linear both;
-  animation-play-state: paused;
-  will-change: transform;
-}
-
-.portrait-drop.is-visible {
-  animation-play-state: running;
-}
-
 .portrait-hover {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -413,11 +355,4 @@ html.dark .btn-primary {
 
 .twistient-hover:active {
   transform: scale(0.98);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .portrait-drop {
-    animation-duration: 6.1s !important;
-    animation-iteration-count: 1 !important;
-  }
 }
