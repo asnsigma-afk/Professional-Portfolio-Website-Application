@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/build-swimming-image.mjs",
+    "predev": "node scripts/build-swimming-image.mjs && node scripts/build-portrait-image.mjs",
     "dev": "node ./node_modules/next/dist/bin/next dev --turbopack",
-    "prebuild": "node scripts/build-swimming-image.mjs",
+    "prebuild": "node scripts/build-swimming-image.mjs && node scripts/build-portrait-image.mjs",
     "build": "node ./node_modules/next/dist/bin/next build",
     "start": "node ./node_modules/next/dist/bin/next start",
     "postbuild": "node ./node_modules/next-sitemap/bin/next-sitemap.mjs",

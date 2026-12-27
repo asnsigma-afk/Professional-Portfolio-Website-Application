@@ -38,6 +38,7 @@ yarn-error.log*
 
 # generated images
 /public/swimming.webp
+/public/arham-portrait.webp
 
 # typescript
 *.tsbuildinfo
