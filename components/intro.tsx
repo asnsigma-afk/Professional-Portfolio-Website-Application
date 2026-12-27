@@ -3,7 +3,7 @@
 //we need to do this because we are using framer motion and next/image which are client components
 
 import Image from 'next/image'
-import React, { useEffect, useRef, useState } from 'react'
+import React from 'react'
 import { motion } from 'framer-motion'
 import { BsArrowRight } from "react-icons/bs";
 import { HiDownload } from "react-icons/hi";
@@ -16,31 +16,6 @@ export default function Intro() {
  const {ref} = useSectionInView('Home', 0.5);
   const { setActiveSection, setTimeOfLastClick, } =
     useActiveSectionContext();
-  const portraitRef = useRef<HTMLDivElement>(null);
-  const [portraitVisible, setPortraitVisible] = useState(false);
-
-  useEffect(() => {
-    const node = portraitRef.current;
-    if (!node) return;
-    if (!("IntersectionObserver" in window)) {
-      setPortraitVisible(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setPortraitVisible(true);
-            observer.disconnect();
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
 
   return (
     <section
@@ -126,16 +101,13 @@ export default function Intro() {
           </motion.div>
         </motion.div>
 
-        <div
-          ref={portraitRef}
-          className={`portrait-drop relative mx-auto w-full max-w-[22rem] sm:max-w-[26rem] ${portraitVisible ? "is-visible" : ""}`}
-        >
+        <div className="relative mx-auto w-full max-w-[22rem] sm:max-w-[26rem]">
           <div className="relative z-10 rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface)] p-4 portrait-hover">
             <Image
-              src="/newmephoto.png"
+              src="/arham-portrait.webp"
               alt="Arham Saqeef Portrait"
-              width={520}
-              height={640}
+              width={480}
+              height={600}
               sizes="(max-width: 1024px) 90vw, 26rem"
               quality={85}
               priority={true}
