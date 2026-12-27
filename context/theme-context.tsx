@@ -23,17 +23,30 @@ export default function ThemeContextProvider({
   const toggleTheme = () => {
     if (theme === "light") {
       setTheme("dark");
-      window.localStorage.setItem("theme", "dark");
+      try {
+        window.localStorage.setItem("theme", "dark");
+      } catch {
+        // Storage can be blocked in private browsing.
+      }
       document.documentElement.classList.add("dark");
     } else {
       setTheme("light");
-      window.localStorage.setItem("theme", "light");
+      try {
+        window.localStorage.setItem("theme", "light");
+      } catch {
+        // Storage can be blocked in private browsing.
+      }
       document.documentElement.classList.remove("dark");
     }
   };
 
   useEffect(() => {
-    const stored = window.localStorage.getItem("theme");
+    let stored: string | null = null;
+    try {
+      stored = window.localStorage.getItem("theme");
+    } catch {
+      // Storage can be blocked in private browsing.
+    }
     const localTheme: Theme | null =
       stored === "light" || stored === "dark" ? stored : null;
 

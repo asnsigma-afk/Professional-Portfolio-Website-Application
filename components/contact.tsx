@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useTransition } from "react";
 import SectionHeading from "./section-heading";
 import { motion } from "framer-motion";
 import { useSectionInView } from "@/lib/hooks";
@@ -12,13 +12,32 @@ import toast from "react-hot-toast";
 export default function Contact() {
   const { ref } = useSectionInView("Contact");
   const formRef = useRef<HTMLFormElement>(null);
+  const [pending, startTransition] = useTransition();
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+
+    startTransition(async () => {
+      const { error } = await sendEmail(formData);
+
+      if (error) {
+        // Keep the typed text so the sender can try again.
+        toast.error(error);
+        return;
+      }
+
+      formRef.current?.reset();
+      toast.success("Email sent successfully!");
+    });
+  };
 
 
   return (
     <motion.section
       id="contact"
       ref={ref}
-      className="mb-20 sm:mb-20 w-[min(100%,38rem)] text-center "
+      className="mb-20 sm:mb-20 w-[min(100%,38rem)] text-center scroll-mt-28"
       initial={{
         opacity: 0,
       }}
@@ -48,17 +67,7 @@ export default function Contact() {
       <form
         ref={formRef}
         className="mt-10 flex flex-col"
-        action={async (formData) => {
-          const { error } = await sendEmail(formData);
-
-          if (error) {
-            toast.error(error);
-            return;
-          }
-
-          formRef.current?.reset();
-          toast.success("Email sent successfully!");
-        }}
+        onSubmit={handleSubmit}
       >
         <input
           className="field-input h-14 px-4 transition-all focus:outline-none focus:ring-2 focus:ring-[color:var(--accent)]"
@@ -79,7 +88,7 @@ export default function Contact() {
           maxLength={5000}
           aria-label="Your message"
         />
-        <SubmitBtn />
+        <SubmitBtn pending={pending} />
       </form>
     </motion.section>
   );

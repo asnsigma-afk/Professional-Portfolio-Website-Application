@@ -7,9 +7,14 @@ import { validateEmail, validateString, getErrorMessage } from "@/lib/utils";
 import ContactFormEmail from "@/email/contact-form-email";
 
 export const sendEmail = async (formData: FormData) => {
-  const verification = await checkBotId();
-  if (verification.isBot) {
-    return { error: "Access denied" };
+  try {
+    const verification = await checkBotId();
+    if (verification.isBot) {
+      return { error: "Access denied" };
+    }
+  } catch (error: unknown) {
+    // Do not break the contact form when BotID is not configured.
+    console.error("BotID check failed:", getErrorMessage(error));
   }
 
   const senderEmail = formData.get("senderEmail");

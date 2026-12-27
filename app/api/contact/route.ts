@@ -5,9 +5,14 @@ import { validateEmail, validateString, getErrorMessage } from "@/lib/utils";
 import ContactFormEmail from "@/email/contact-form-email";
 
 export const POST = async (request: Request) => {
-  const verification = await checkBotId();
-  if (verification.isBot) {
-    return Response.json({ error: "Access denied" }, { status: 403 });
+  try {
+    const verification = await checkBotId();
+    if (verification.isBot) {
+      return Response.json({ error: "Access denied" }, { status: 403 });
+    }
+  } catch (error: unknown) {
+    // Do not return a 500 error when BotID is not configured.
+    console.error("BotID check failed:", getErrorMessage(error));
   }
 
   let body: { senderEmail?: unknown; message?: unknown };
