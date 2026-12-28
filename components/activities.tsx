@@ -1,14 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import SectionHeading from "./section-heading";
 import { activitiesData } from "@/lib/data";
-import { useSectionInView } from "@/lib/hooks";
 
 export default function Activities() {
-  const { ref } = useSectionInView("Activities", 0.15);
+  const ref = useRef<HTMLElement>(null);
 
   return (
     <section

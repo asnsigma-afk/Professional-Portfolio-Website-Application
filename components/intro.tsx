@@ -3,17 +3,16 @@
 //we need to do this because we are using framer motion and next/image which are client components
 
 import Image from 'next/image'
-import React from 'react'
+import React, { useRef } from 'react'
 import { motion } from 'framer-motion'
 import { BsArrowRight } from "react-icons/bs";
 import { HiDownload } from "react-icons/hi";
 import { FaGithubSquare, FaFacebookSquare } from "react-icons/fa";
 
-import { useSectionInView } from '@/lib/hooks';
 import { useActiveSectionContext } from '@/context/active-section-context';
 
 export default function Intro() {
- const {ref} = useSectionInView('Home', 0.5);
+  const ref = useRef<HTMLElement>(null);
   const { setActiveSection, setTimeOfLastClick, } =
     useActiveSectionContext();
 
@@ -56,7 +55,7 @@ export default function Intro() {
           <motion.div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 text-base font-medium">
             <a
               href="#contact"
-              className="group btn-primary px-7 py-3 flex items-center gap-2 outline-none focus:scale-110 hover:scale-110 active:scale-105 transition"
+              className="group btn-primary px-7 py-3 flex items-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus:scale-110 hover:scale-110 active:scale-105 transition"
               onClick={() =>{
                 setActiveSection("Contact");
                 setTimeOfLastClick(Date.now());
@@ -67,7 +66,7 @@ export default function Intro() {
             </a>
 
             <a
-              className="group btn-secondary px-7 py-3 flex items-center gap-2 outline-none focus:scale-110 hover:scale-110 active:scale-105 transition cursor-pointer"
+              className="group btn-secondary px-7 py-3 flex items-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus:scale-110 hover:scale-110 active:scale-105 transition cursor-pointer"
               href="/ArhamSaqeef_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
@@ -79,7 +78,7 @@ export default function Intro() {
 
             <div className="flex items-center gap-3">
               <a
-                className="icon-btn flex h-12 w-12 items-center justify-center text-xl focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer"
+                className="icon-btn flex h-12 w-12 items-center justify-center text-xl focus-visible:ring-2 focus-visible:ring-[color:var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer"
                 href="https://github.com/asnsigma-afk"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -89,7 +88,7 @@ export default function Intro() {
               </a>
 
               <a
-                className="icon-btn flex h-12 w-12 items-center justify-center text-xl focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer"
+                className="icon-btn flex h-12 w-12 items-center justify-center text-xl focus-visible:ring-2 focus-visible:ring-[color:var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer"
                 href="https://facebook.com/nilufa.ahmed"
                 target="_blank"
                 rel="noopener noreferrer"

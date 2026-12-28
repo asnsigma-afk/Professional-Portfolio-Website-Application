@@ -1,9 +1,8 @@
 "use client";
 
-import React from 'react'
+import React, { useRef } from 'react'
 import SectionHeading from './section-heading'
 import { skillGroups } from '@/lib/data'
-import { useSectionInView } from '@/lib/hooks';
 import { motion } from "framer-motion"
 
 
@@ -27,7 +26,7 @@ const fadeInAnimationsVariants = {
 
 export default function Skills() {
 
-const { ref} = useSectionInView('Skills');
+const ref = useRef<HTMLElement>(null);
 
   return (
         <section ref={ref} id="skills" className="mb-28 max-w-[62rem] scroll-mt-28 text-center sm:mb-40">

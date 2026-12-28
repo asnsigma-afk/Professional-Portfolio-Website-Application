@@ -1,7 +1,6 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
+import React, { useRef } from "react";
 import SectionHeading from "./section-heading";
 import {
   VerticalTimeline,
@@ -9,101 +8,47 @@ import {
 } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
 import { experiencesData } from "@/lib/data";
-import { useSectionInView } from "@/lib/hooks";
+
+const iconStyle = {
+  background: "var(--surface-2)",
+  color: "var(--accent)",
+  border: "1px solid var(--line)",
+  boxShadow: "none",
+  fontSize: "1.5rem",
+};
 
 export default function Experience() {
-    const { ref} = useSectionInView("Experience", 0.15);
+  const ref = useRef<HTMLElement>(null);
 
   return (
     <section id="experience" ref={ref} className="scroll-mt-28 mb-28 sm:mb-40">
       <SectionHeading>My experience</SectionHeading>
       <VerticalTimeline lineColor="var(--line)">
-        {experiencesData.map((item, index) => {
-          const hasLogo = Boolean(item.logo);
-          const companyName = item.company.toLowerCase();
-          const shouldEnlargeLogo = [
-            "intel",
-            "liva",
-            "silicon",
-            "nitriam",
-            "ps 121",
-            "blue origin",
-            "astronomy",
-          ].some((keyword) => companyName.includes(keyword));
-          const logoSize = shouldEnlargeLogo ? 58 : 42;
-          const iconElement = hasLogo ? (
-            <div className="flex h-full w-full items-center justify-center overflow-hidden">
-              <Image
-                src={item.logo as string}
-                alt={`${item.company} logo`}
-                width={logoSize}
-                height={logoSize}
-                style={{
-                  objectFit: "contain",
-                  width: "100%",
-                  height: "100%",
-                  display: "block",
-                  padding: shouldEnlargeLogo ? 0 : 4,
-                  borderRadius: 12,
-                  background: "transparent",
-                }}
-              />
-            </div>
-          ) : (
-            item.icon
-          );
+        {experiencesData.map((item) => (
+          <VerticalTimelineElement
+            key={item.title}
+            contentStyle={{
+              background: "var(--surface)",
+              boxShadow: "var(--panel-shadow)",
+              border: "1px solid var(--line)",
+              textAlign: "left",
+              padding: "1.3rem 2rem",
+              borderRadius: 12,
+            }}
+            contentArrowStyle={{
+              borderRight: "0.4rem solid var(--line)",
+            }}
+            date={item.date}
+            icon={item.icon}
+            iconStyle={iconStyle}
+          >
+            <h3 className="font-semibold capitalize">{item.title}</h3>
+            <p className="italic text-sm text-[color:var(--muted)]">{item.company}</p>
 
-          const iconStyle = hasLogo
-            ? {
-                background: "transparent",
-                color: "var(--accent)",
-                border: "1px solid var(--line)",
-                boxShadow: "none",
-                fontSize: "1rem",
-                padding: shouldEnlargeLogo ? 0 : "6px",
-                borderRadius: 12,
-                width: shouldEnlargeLogo ? 58 : 48,
-                height: shouldEnlargeLogo ? 58 : 48,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                overflow: "hidden",
-              }
-            : {
-                background: "var(--surface-2)",
-                color: "var(--accent)",
-                border: "1px solid var(--line)",
-                boxShadow: "none",
-                fontSize: "1.5rem",
-              };
-
-          return (
-            <React.Fragment key={index}>
-              <VerticalTimelineElement
-                contentStyle={{
-                  background: "var(--surface)",
-                  boxShadow: "var(--panel-shadow)",
-                  border: "1px solid var(--line)",
-                  textAlign: "left",
-                  padding: "1.3rem 2rem",
-                  borderRadius: 12,
-                }}
-                contentArrowStyle={{
-                  borderRight: "0.4rem solid var(--line)",
-                }}
-                date={item.date}
-                icon={iconElement}
-                iconStyle={iconStyle}
-              >
-                <h3 className="font-semibold capitalize">{item.title}</h3>
-                <p className="italic text-sm text-[color:var(--muted)]">{item.company}</p>
-
-                <p className="font-normal !mt-0 text-[color:var(--muted)]">{item.location}</p>
-                <p className="!mt-1 !font-normal text-[color:var(--muted)]">{item.description}</p>
-              </VerticalTimelineElement>
-            </React.Fragment>
-          );
-        })}
+            <p className="font-normal !mt-0 text-[color:var(--muted)]">{item.location}</p>
+            <p className="!mt-1 !font-normal text-[color:var(--muted)]">{item.description}</p>
+          </VerticalTimelineElement>
+        ))}
       </VerticalTimeline>
     </section>
   );

@@ -1,16 +1,11 @@
 "use client";
-import React from 'react'
+import React, { useRef } from 'react'
 import SectionHeading from './section-heading'
 import { projectsData } from '@/lib/data'
 import Project from './project'
-import { useSectionInView } from '@/lib/hooks';
-// this is importing a client component
-//anything that is presentational os a server component
-//we are just mapping data in this file
 
 export default function Projects() {
-
-  const { ref} = useSectionInView('Projects', 0.15);
+  const ref = useRef<HTMLElement>(null);
 
 
 

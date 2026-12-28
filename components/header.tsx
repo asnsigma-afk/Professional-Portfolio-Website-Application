@@ -13,7 +13,10 @@ export default function Header() {
 
   return (
     <header className="fixed top-0 left-0 w-full z-[99999] isolate">
-      <nav className="glass-panel glossy-topbar fixed top-0 left-1/2 z-[99999] w-full -translate-x-1/2 rounded-2xl px-3 py-3 sm:top-6 sm:flex sm:h-[3.25rem] sm:w-[min(90vw,44rem)] sm:items-center sm:justify-center sm:px-4 sm:py-0">
+      <nav
+        aria-label="Primary"
+        className="glass-panel glossy-topbar fixed top-0 left-1/2 z-[99999] w-full -translate-x-1/2 rounded-2xl px-3 py-3 sm:top-6 sm:flex sm:h-[3.25rem] sm:w-[min(90vw,44rem)] sm:items-center sm:justify-center sm:px-4 sm:py-0"
+      >
         <motion.ul
           className="no-scrollbar flex w-full flex-nowrap items-center justify-start gap-0.5 overflow-x-auto text-[0.8rem] font-medium text-[color:var(--muted)] sm:justify-center sm:gap-4 sm:overflow-visible sm:text-[0.85rem]"
           initial={{ y: -100, opacity: 0 }}
@@ -34,6 +37,7 @@ export default function Header() {
                   }
                 )}
                 href={link.hash}
+                aria-current={activeSection === link.name ? "location" : undefined}
                 onClick={() => {
                   setActiveSection(link.name);
                   setTimeOfLastClick(Date.now());
