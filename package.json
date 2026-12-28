@@ -3,12 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/build-swimming-image.mjs && node scripts/build-portrait-image.mjs",
+    "predev": "node scripts/build-images.mjs",
     "dev": "node ./node_modules/next/dist/bin/next dev --turbopack",
-    "prebuild": "node scripts/build-swimming-image.mjs && node scripts/build-portrait-image.mjs",
+    "prebuild": "node scripts/build-images.mjs",
     "build": "node ./node_modules/next/dist/bin/next build",
     "start": "node ./node_modules/next/dist/bin/next start",
-    "postbuild": "node ./node_modules/next-sitemap/bin/next-sitemap.mjs",
     "lint": "node ./node_modules/next/dist/bin/next lint"
   },
   "engines": {
@@ -29,8 +28,6 @@
     "clsx": "^2.1.1",
     "framer-motion": "^12.19.2",
     "next": "15.3.8",
-    "next-sitemap": "^4.2.3",
-    "particles.js": "^2.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hot-toast": "^2.5.2",

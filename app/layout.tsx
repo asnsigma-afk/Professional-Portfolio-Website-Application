@@ -9,20 +9,52 @@ import MotionProvider from "@/components/motion-provider";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
+import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION } from "@/lib/site";
 
 // Using system fonts to avoid remote Google Fonts fetch during build
 
 export const metadata = {
-  metadataBase: new URL("https://arhamsaqeef.vercel.app"),
-  title: "Arham Saqeef | Personal Portfolio",
-  description: "Arham Saqeef is a young coder and AI learner at P.S. 121 in New York City.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: "Arham Saqeef | Personal Portfolio",
-    description: "Arham Saqeef is a young coder and AI learner at P.S. 121 in New York City.",
-    url: "https://arhamsaqeef.vercel.app",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
     siteName: "Arham Saqeef",
     type: "website",
+    images: [
+      {
+        url: "/arham-portrait.webp",
+        width: 480,
+        height: 600,
+        alt: "Arham Saqeef Portrait",
+      },
+    ],
   },
+  twitter: {
+    card: "summary",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/arham-portrait.webp"],
+  },
+};
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Arham Saqeef",
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  knowsAbout: ["Python", "Swift", "Artificial Intelligence", "Coding"],
+  alumniOf: "P.S. 121",
 };
 
 export default function RootLayout({
@@ -38,6 +70,10 @@ export default function RootLayout({
         </Script>
       </head>
       <body className={`app-shell text-[color:var(--text)] relative pt-28 sm:pt-36`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
 
         <MotionProvider>
           <ThemeContextProvider>

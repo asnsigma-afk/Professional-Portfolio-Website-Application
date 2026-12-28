@@ -6,28 +6,18 @@ import Skills from "@/components/skills";
 import Experience from "@/components/experience";
 import Contact from "@/components/contact";
 import Activities from "@/components/activities";
-import dynamic from "next/dynamic";
-
-const ProjectsApiDemo = dynamic(() => import("@/components/ProjectsApiDemo"));
-const AddProjectDemo = dynamic(() => import("@/components/AddProjectsDemo"));
 
 export default function Home() {
-  const showApiDemos = process.env.NEXT_PUBLIC_SHOW_API_DEMOS === "true";
-
-  return <main className="flex flex-col items-center px-4">
-    <Intro />
-    <SectionDivider />
-    <About />
-    <Experience />
-    <Projects />
-    {showApiDemos && (
-      <>
-        <ProjectsApiDemo />
-        <AddProjectDemo />
-      </>
-    )}
-    <Skills />
-    <Activities />
-    <Contact />
-  </main>
+  return (
+    <main className="flex flex-col items-center px-4">
+      <Intro />
+      <SectionDivider />
+      <About />
+      <Experience />
+      <Projects />
+      <Skills />
+      <Activities />
+      <Contact />
+    </main>
+  );
 }

@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Arham Saqeef Portfolio
 
-## Getting Started
+Personal portfolio website for Arham Saqeef. Built with Next.js (App Router), React, TypeScript, Tailwind CSS, Framer Motion, React Email, Resend, and Vercel Analytics.
 
-First, run the development server:
+Live site: https://arhamsaqeef.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Local setup
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Install dependencies with `npm install`.
+2. Copy `.env.example` to `.env.local` and set `RESEND_API_KEY`.
+3. Start the dev server with `npm run dev`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The dev and build commands first rebuild `public/arham-portrait.webp` and `public/swimming.webp` from the base64 parts in `assets/`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+- `npm run dev` - start the local dev server.
+- `npm run build` - create a production build and generate robots.txt and sitemap.xml.
+- `npm run start` - serve the production build.
+- `npm run lint` - run ESLint.
 
-To learn more about Next.js, take a look at the following resources:
+## Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Name | Required | Purpose |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Yes (for contact form) | Sends contact form emails through Resend. |
+| `CONTACT_TO_EMAIL` | No | Recipient address. Defaults to `nilufahmed@gmail.com`. |
+| `CONTACT_FROM_EMAIL` | No | Verified sender. Defaults to `Arham Saqeef <onboarding@resend.dev>`. |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contact form
 
-## Deploy on Vercel
+The form uses a server action in `actions/sendEmail.ts`. The shared logic lives in `lib/contact.ts` and is also used by `app/api/contact/route.ts`. It validates input, checks Vercel BotID when available, rate limits requests, and sends email through Resend.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/` - layout, page, metadata routes, error pages, and the contact API route.
+- `actions/` - server action for the contact form.
+- `components/` - page sections and UI pieces.
+- `context/` - theme and active section providers.
+- `lib/` - content data, site constants, contact logic, types, and helpers.
+- `email/` - React Email template.
+- `scripts/` - image build script.
+- `assets/` - base64 parts for generated images.
+- `public/` - static files.
+
+## Deploy
+
+Deploy on Vercel and set `RESEND_API_KEY` in the project environment variables.
