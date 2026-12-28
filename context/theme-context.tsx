@@ -1,7 +1,13 @@
 "use client";
 
 import React, { useEffect, useState, createContext, useContext } from "react";
-import { DEFAULT_THEME, THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
+import {
+  DEFAULT_THEME,
+  THEME_STORAGE_KEY,
+  applyThemeClass,
+  readStoredTheme,
+  type Theme,
+} from "@/lib/theme";
 
 type ThemeContextProviderProps = {
   children: React.ReactNode;
@@ -27,21 +33,13 @@ export default function ThemeContextProvider({
     } catch {
       // Storage can be blocked in private browsing.
     }
-    document.documentElement.classList.toggle("dark", nextTheme === "dark");
+    applyThemeClass(nextTheme);
   };
 
   useEffect(() => {
-    let stored: string | null = null;
-    try {
-      stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    } catch {
-      // Storage can be blocked in private browsing.
-    }
-    const localTheme: Theme =
-      stored === "light" || stored === "dark" ? stored : DEFAULT_THEME;
-
+    const localTheme = readStoredTheme();
     setTheme(localTheme);
-    document.documentElement.classList.toggle("dark", localTheme === "dark");
+    applyThemeClass(localTheme);
   }, []);
 
   return (
