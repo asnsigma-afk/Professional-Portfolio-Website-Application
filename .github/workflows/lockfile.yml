@@ -2,8 +2,6 @@ name: Generate lockfile
 
 on:
   push:
-    paths:
-      - package.json
   workflow_dispatch:
 
 permissions:
