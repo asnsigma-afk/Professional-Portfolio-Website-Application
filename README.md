@@ -29,11 +29,11 @@ The dev and build commands first rebuild `public/arham-portrait.webp` and `publi
 
 ## Contact form
 
-The form uses a server action in `actions/sendEmail.ts`. The shared logic lives in `lib/contact.ts` and is also used by `app/api/contact/route.ts`. It validates input, checks Vercel BotID when available, rate limits requests, and sends email through Resend.
+The form uses a server action in `actions/sendEmail.ts`. The logic lives in `lib/contact.ts`. It validates input, checks Vercel BotID when available, rate limits requests, and sends email through Resend.
 
 ## Project structure
 
-- `app/` - layout, page, metadata routes, error pages, and the contact API route.
+- `app/` - layout, page, metadata routes, and error pages.
 - `actions/` - server action for the contact form.
 - `components/` - page sections and UI pieces.
 - `context/` - theme and active section providers.

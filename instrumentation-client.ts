@@ -12,10 +12,6 @@ if (!isLocalhost) {
         path: "/",
         method: "POST",
       },
-      {
-        path: "/api/contact",
-        method: "POST",
-      },
     ],
   });
 }
